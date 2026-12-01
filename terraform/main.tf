@@ -26,7 +26,7 @@ provider "render" {
 }
 
 resource "render_postgres" "db" {
-  name    = "habittracker-pgdb"
+  name    = "habittracker-pgdb-v2"
   plan    = "free"
   version = "18"
   region  = "frankfurt"
@@ -56,6 +56,16 @@ resource "render_web_service" "app" {
 
     PORT = {
       value = "5000"
+    }
+  }
+}
+
+resource "render_env_group" "config" {
+  name = "habittracker-config"
+
+  env_vars = {
+    APP_VERSION = {
+      value = "2.0"
     }
   }
 }

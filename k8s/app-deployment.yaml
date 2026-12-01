@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: habittracker-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: habittracker-app
+  template:
+    metadata:
+      labels:
+        app: habittracker-app
+    spec:
+      containers:
+      - name: habittracker-app
+        image: ghcr.io/gurowamuki/aws_lab2_caaoca:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: PORT
+          value: "5000"
+        - name: DATABASE_URL
+          value: "postgresql+psycopg2://postgres:haslo123@postgres-db:5432/habitdb"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: habittracker-app
+spec:
+  type: LoadBalancer
+  selector:
+    app: habittracker-app
+  ports:
+    - port: 80
+      targetPort: 5000
